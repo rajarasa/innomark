@@ -225,7 +225,7 @@ export const Design2: React.FC = () => {
           <div className="max-w-[1320px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
             {/* Left: Framework intro */}
             <div className="lg:col-span-4 relative z-10">
-              <h2 className="font-poppins font-light text-[38px] sm:text-[46px] leading-[1.08] text-[#7A7A7A] mb-3">
+              <h2 className="font-helve font-extralight text-[38px] sm:text-[46px] leading-[1.08] text-[#7A7A7A] mb-3">
                 The Next Stage
                 <br />
                 Framework™
@@ -269,7 +269,7 @@ export const Design2: React.FC = () => {
                   transition={{ duration: 0.28, ease: "easeOut" }}
                   className="lg:text-right"
                 >
-                  <h3 className="font-poppins font-light text-[56px] sm:text-[70px] leading-none text-[#F06423] mb-3">
+                  <h3 className="font-helve font-extralight text-[56px] sm:text-[70px] leading-none text-[#F06423] mb-3">
                     {stage.title}
                   </h3>
                   <p className="font-poppins font-medium text-[19px] sm:text-[23px] leading-[1.35] text-[#111111] max-w-[340px] mb-6">
@@ -304,7 +304,7 @@ export const Design2: React.FC = () => {
         />
 
         <div className="max-w-[1140px] w-full mx-auto relative z-10 text-center">
-          <h2 className="font-poppins font-light text-[40px] sm:text-[52px] text-[#F06423] mb-5">
+          <h2 className="font-helve font-extralight text-[40px] sm:text-[52px] text-[#F06423] mb-5">
             Why InnoMark
           </h2>
 
@@ -330,7 +330,7 @@ export const Design2: React.FC = () => {
                 {WHY_PILLARS.map((pillar) => (
                   <SwiperSlide key={pillar.id}>
                     <div className="px-2">
-                      <h3 className="font-poppins font-light text-[24px] sm:text-[30px] text-white mb-2">
+                      <h3 className="font-helve font-extralight text-[24px] sm:text-[30px] text-white mb-2">
                         {pillar.title}
                       </h3>
                       <p className="font-poppins font-light text-[16px] sm:text-[21px] leading-[1.55] text-white/90 mb-12 sm:mb-16">
@@ -405,7 +405,7 @@ export const Design2: React.FC = () => {
             <IsoCubeWire x={144} y={110} size={26} />
           </svg>
 
-          <h2 className="font-poppins font-light text-[38px] sm:text-[54px] leading-[1.08] text-[#7A7A7A] mb-3 relative z-10">
+          <h2 className="font-helve font-extralight text-[38px] sm:text-[54px] leading-[1.08] text-[#7A7A7A] mb-3 relative z-10">
             We’re ready to start there.
           </h2>
           <p className="font-poppins font-medium text-[15px] sm:text-[17px] text-[#F06423] mb-8 relative z-10">
@@ -434,7 +434,7 @@ export const Design2: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
             <div className="md:col-span-6">
-              <h3 className="font-poppins font-light text-[36px] sm:text-[44px] leading-[1.08] text-white mb-4">
+              <h3 className="font-helve font-extralight text-[36px] sm:text-[44px] leading-[1.08] text-white mb-4">
                 Solving
                 <br />
                 What’s Next.

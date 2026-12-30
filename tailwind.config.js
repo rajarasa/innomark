@@ -4,6 +4,7 @@ export default {
   theme: {
     extend: {
       fontFamily: {
+        helve: ['"Helvetica Neue"', '"HelveNueThin"', '"HelveticaNeue-Thin"', '"Inter"', 'Arial', 'sans-serif'],
         akhand: ['"Akhand"', '"Barlow Condensed"', 'sans-serif'],
         poppins: ['"Poppins"', 'sans-serif'],
         montserrat: ['"Montserrat"', 'sans-serif'],

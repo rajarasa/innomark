@@ -28,7 +28,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({ cubeVideoSrc }) => {
             <p className="font-poppins font-semibold text-[11px] sm:text-[12px] tracking-[0.22em] text-[#F06423] uppercase mb-4">
               INNOMARK CONSULTING &nbsp;·&nbsp; DUBAI
             </p>
-            <h1 className="font-poppins font-light text-[56px] sm:text-[78px] lg:text-[92px] leading-[1.02] tracking-[-0.03em] text-[#0D0D0D] mb-6">
+            <h1 className="font-helve font-extralight text-[56px] sm:text-[78px] lg:text-[94px] leading-[1.02] tracking-[-0.03em] text-[#0D0D0D] mb-6">
               Solving
               <br />
               What’s Next.

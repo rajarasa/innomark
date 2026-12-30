@@ -217,7 +217,7 @@ export const Design4: React.FC = () => {
               <p className="font-poppins font-semibold text-[11px] sm:text-[12px] tracking-[0.22em] text-[#F06423] uppercase mb-4">
                 INNOMARK CONSULTING &nbsp;·&nbsp; DUBAI
               </p>
-              <h1 className="font-poppins font-light text-[56px] sm:text-[78px] lg:text-[92px] leading-[1.02] tracking-[-0.03em] text-[#111111] mb-6">
+              <h1 className="font-helve font-extralight text-[56px] sm:text-[78px] lg:text-[92px] leading-[1.02] tracking-[-0.03em] text-[#111111] mb-6">
                 Solving
                 <br />
                 <span className="text-[#F06423]">What’s Next.</span>
@@ -287,7 +287,7 @@ export const Design4: React.FC = () => {
           <ScrollRevealText
             dark
             text="Most brands piece together a different partner for every stage of growth: a creative studio here, a media buyer there, a market-entry advisor somewhere else."
-            className="font-poppins font-light text-[20px] sm:text-[26px] leading-[1.45]"
+            className="font-helve font-extralight text-[20px] sm:text-[26px] leading-[1.45]"
           />
           <motion.p
             initial={{ opacity: 0, y: 14 }}
@@ -303,7 +303,7 @@ export const Design4: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.5 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-poppins font-light text-[18px] sm:text-[24px] text-white/80 mt-1"
+            className="font-helve font-extralight text-[18px] sm:text-[24px] text-white/80 mt-1"
           >
             One partner, embedded across the full lifecycle of your business.
           </motion.p>
@@ -353,7 +353,7 @@ export const Design4: React.FC = () => {
                     className="md:col-span-5 sm:pl-6 relative z-10"
                   >
                     <span
-                      className={`font-poppins font-light text-[26px] sm:text-[34px] transition-colors ${
+                      className={`font-helve font-extralight text-[26px] sm:text-[34px] transition-colors ${
                         isActive ? "text-white" : "text-white/65"
                       }`}
                     >
@@ -398,7 +398,7 @@ export const Design4: React.FC = () => {
         <div className="sticky top-0 py-6 sm:py-10 px-5 sm:px-8 overflow-hidden">
           <div className="max-w-[1320px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
             <div className="lg:col-span-4 relative z-10">
-              <h2 className="font-poppins font-light text-[38px] sm:text-[46px] leading-[1.08] text-[#7A7A7A] mb-3">
+              <h2 className="font-helve font-extralight text-[38px] sm:text-[46px] leading-[1.08] text-[#7A7A7A] mb-3">
                 The Next Stage
                 <br />
                 Framework™
@@ -440,7 +440,7 @@ export const Design4: React.FC = () => {
                   transition={{ duration: 0.28, ease: "easeOut" }}
                   className="lg:text-right"
                 >
-                  <h3 className="font-poppins font-light text-[54px] sm:text-[68px] leading-none text-[#F06423] mb-3">
+                  <h3 className="font-helve font-extralight text-[54px] sm:text-[68px] leading-none text-[#F06423] mb-3">
                     {stage.title}
                   </h3>
                   <p className="font-poppins font-normal text-[18px] sm:text-[21px] leading-[1.35] text-[#111111] max-w-[320px] mb-6">
@@ -482,7 +482,7 @@ export const Design4: React.FC = () => {
           <ScrollRevealText
             dark
             text="We’re ready to start there. Tell us the problem — we’ll tell you how we solve it."
-            className="font-poppins font-light text-[28px] sm:text-[44px] leading-[1.28] mb-10"
+            className="font-helve font-extralight text-[28px] sm:text-[44px] leading-[1.28] mb-10"
           />
 
           <motion.a
@@ -513,7 +513,7 @@ export const Design4: React.FC = () => {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.55 }}
-            className="font-poppins font-light text-[36px] sm:text-[52px] leading-[1.08] text-[#111111] mb-12"
+            className="font-helve font-extralight text-[36px] sm:text-[52px] leading-[1.08] text-[#111111] mb-12"
           >
             Three reasons brands
             <br />
@@ -536,7 +536,7 @@ export const Design4: React.FC = () => {
                 </div>
 
                 <div className="mb-8">
-                  <span className="font-poppins font-light text-[46px] sm:text-[54px] leading-none text-[#F06423]">
+                  <span className="font-helve font-extralight text-[46px] sm:text-[54px] leading-none text-[#F06423]">
                     0{idx + 1}
                   </span>
                 </div>
@@ -569,7 +569,7 @@ export const Design4: React.FC = () => {
 
           <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/15">
             <div className="md:col-span-6">
-              <h3 className="font-poppins font-light text-[36px] sm:text-[44px] leading-[1.08] text-white mb-4">
+              <h3 className="font-helve font-extralight text-[36px] sm:text-[44px] leading-[1.08] text-white mb-4">
                 Solving
                 <br />
                 <span className="text-[#F06423]">What’s Next.</span>
