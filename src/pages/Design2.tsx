@@ -219,9 +219,9 @@ export const Design2: React.FC = () => {
       <section
         id="framework"
         ref={frameworkRef}
-        className="relative bg-white h-[240vh] sm:h-[260vh] pb-16 sm:pb-24"
+        className="relative bg-white h-[1550px] sm:h-[1700px]"
       >
-        <div className="sticky top-10 sm:top-16 py-6 sm:py-12 px-5 sm:px-8 overflow-hidden">
+        <div className="sticky top-0 min-h-[580px] max-h-[740px] h-screen flex items-center py-8 px-5 sm:px-8 overflow-hidden">
           <div className="max-w-[1320px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
             {/* Left: Framework intro */}
             <div className="lg:col-span-4 relative z-10">

@@ -5,7 +5,7 @@ import {
   useScroll,
 } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import React, { useRef, useState } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import { Navbar } from "../components/Navbar";
 import { ScrollRevealText } from "../components/ScrollRevealText";
 import {
@@ -25,33 +25,39 @@ interface V4PainItem {
 const V4_PAIN_POINTS: V4PainItem[] = [
   {
     id: "01",
-    label: "Title One",
-    text: "Your brand identity doesn't match how the market actually perceives you",
-    highlight: "identity doesn't match",
+    label: "Discover",
+    text: "Know exactly where you stand before you build anything.",
+    highlight: "where you stand",
   },
   {
     id: "02",
-    label: "Title Two",
-    text: "You're managing five different vendors for work that should be one conversation",
-    highlight: "five different vendors",
+    label: "Build",
+    text: "Give your positioning a face, a voice, and a system that scales.",
+    highlight: "a system that scales.",
   },
   {
     id: "03",
-    label: "Title Three",
-    text: "You're ready to enter, or expand beyond, the Middle East — but don't have boots on the ground.",
-    highlight: "expand beyond, the Middle East",
+    label: "Reach",
+    text: "Get in front of the right audience, not just more audiences.",
+    highlight: "the right audience,",
   },
   {
     id: "04",
-    label: "Title Four",
-    text: "Your go-to-market plan looks great on paper, but nobody's executing it.",
-    highlight: "go-to-market plan looks great",
+    label: "Launch",
+    text: "Turn strategy into a market moment.",
+    highlight: "market moment.",
   },
   {
     id: "05",
-    label: "Title Five",
-    text: "You've outgrown your current partner, but a big agency feels like overkill.",
-    highlight: "outgrown your current partner,",
+    label: "Expand",
+    text: "Take what worked here, and make it work elsewhere.",
+    highlight: "make it work elsewhere.",
+  },
+  {
+    id: "06",
+    label: "Exit",
+    text: "Know what the brand is worth, long before you need to sell it.",
+    highlight: "what the brand is worth,",
   },
 ];
 
@@ -179,9 +185,18 @@ const stageVariants = {
 };
 
 export const Design4: React.FC = () => {
-  const [activePain, setActivePain] = useState(2);
+  const [activePain, setActivePain] = useState(0);
+  const [isHoveringList, setIsHoveringList] = useState(false);
   const [[activeStage, stageDirection], setStageState] = useState<[number, number]>([0, 1]);
   const frameworkRef = useRef<HTMLElement | null>(null);
+
+  useEffect(() => {
+    if (isHoveringList) return;
+    const interval = window.setInterval(() => {
+      setActivePain((prev) => (prev + 1) % V4_PAIN_POINTS.length);
+    }, 2800);
+    return () => window.clearInterval(interval);
+  }, [isHoveringList]);
 
   const { scrollYProgress: frameworkProgress } = useScroll({
     target: frameworkRef,
@@ -202,9 +217,9 @@ export const Design4: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-white text-[#111111] overflow-x-clip">
-      {/* Section 1: Hero (Thin Editorial Typography + Cube Video) */}
+      {/* 1. Hero (Bigger Logo + Read More button) */}
       <section id="hero" className="relative bg-[#EBEBEB] pb-10 sm:pb-12 overflow-hidden">
-        <Navbar />
+        <Navbar logoClassName="h-12 sm:h-16 w-auto object-contain" />
 
         <div className="max-w-[1240px] mx-auto px-5 sm:px-8 pt-6 sm:pt-10">
           <div className="grid grid-cols-1 lg:grid-cols-12 items-center gap-8 lg:gap-4">
@@ -271,131 +286,23 @@ export const Design4: React.FC = () => {
             </div>
 
             <a
-              href="#contact"
+              href="#framework"
               className="inline-flex items-center gap-2 rounded-full bg-[#F7C927] hover:bg-[#eab915] text-[#111111] font-poppins font-semibold text-[13.5px] px-6 py-3 transition-all shadow-sm shrink-0"
             >
-              <span>Start a Conversation</span>
+              <span>Read More</span>
               <ArrowRight className="w-4 h-4" />
             </a>
           </motion.div>
         </div>
       </section>
 
-      {/* Section 2: Dark Manifesto + Interactive 5-Row List + Animated Cube Helix */}
-      <section id="about" className="bg-[#0B0B0B] text-white pt-20 sm:pt-28 pb-20 sm:pb-28">
-        <div className="max-w-[960px] mx-auto px-5 sm:px-8 text-center mb-16 sm:mb-20">
-          <ScrollRevealText
-            dark
-            text="Most brands piece together a different partner for every stage of growth: a creative studio here, a media buyer there, a market-entry advisor somewhere else."
-            className="font-helve font-extralight text-[20px] sm:text-[26px] leading-[1.45]"
-          />
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5 }}
-            className="font-poppins font-semibold text-[20px] sm:text-[26px] text-[#F06423] mt-2"
-          >
-            InnoMark exists so you don’t have to.
-          </motion.p>
-          <motion.p
-            initial={{ opacity: 0, y: 14 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.5 }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-            className="font-helve font-extralight text-[18px] sm:text-[24px] text-white/80 mt-1"
-          >
-            One partner, embedded across the full lifecycle of your business.
-          </motion.p>
-        </div>
-
-        {/* Interactive 5-row dashed list with sliding layoutId highlight */}
-        <div className="max-w-[1040px] mx-auto px-5 sm:px-8 pb-16 sm:pb-20">
-          <div className="border-t border-dashed border-white/15 divide-y divide-dashed divide-white/15 border-b">
-            {V4_PAIN_POINTS.map((row, idx) => {
-              const isActive = activePain === idx;
-              return (
-                <motion.button
-                  key={row.id}
-                  type="button"
-                  onClick={() => setActivePain(idx)}
-                  onMouseEnter={() => setActivePain(idx)}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.4, delay: idx * 0.06 }}
-                  className="w-full relative text-left px-4 sm:px-8 py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 items-center gap-4 overflow-hidden"
-                >
-                  {isActive && (
-                    <motion.span
-                      layoutId="v4-active-bg"
-                      transition={{ type: "spring", stiffness: 320, damping: 32 }}
-                      className="absolute inset-0 bg-[#1A2029]/95 z-0"
-                    />
-                  )}
-
-                  {/* Left corner indicator */}
-                  {isActive ? (
-                    <motion.span
-                      layoutId="v4-active-badge"
-                      transition={{ type: "spring", stiffness: 350, damping: 30 }}
-                      className="hidden sm:flex absolute left-0 top-0 w-10 h-10 bg-[#F06423] items-center justify-center z-10"
-                    >
-                      <ThreeCubeOutlineIcon color="#111111" />
-                    </motion.span>
-                  ) : (
-                    <span className="hidden sm:block absolute left-0 top-0 w-1.5 h-1.5 bg-[#F06423] z-10" />
-                  )}
-
-                  <motion.div
-                    animate={{ x: isActive ? 8 : 0 }}
-                    transition={{ duration: 0.25 }}
-                    className="md:col-span-5 sm:pl-6 relative z-10"
-                  >
-                    <span
-                      className={`font-helve font-extralight text-[26px] sm:text-[34px] transition-colors ${
-                        isActive ? "text-white" : "text-white/65"
-                      }`}
-                    >
-                      {row.label}
-                    </span>
-                  </motion.div>
-
-                  <div className="md:col-span-7 relative z-10">
-                    <p
-                      className={`font-poppins text-[14px] sm:text-[15.5px] leading-[1.55] transition-colors ${
-                        isActive ? "text-white/95" : "text-white/55"
-                      }`}
-                    >
-                      {row.text.split(row.highlight).map((part, pIdx, arr) => (
-                        <React.Fragment key={pIdx}>
-                          {part}
-                          {pIdx < arr.length - 1 && (
-                            <span className="text-[#F06423] font-medium">
-                              {row.highlight}
-                            </span>
-                          )}
-                        </React.Fragment>
-                      ))}
-                    </p>
-                  </div>
-                </motion.button>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Animated Double-Helix Isometric Cube Ribbon */}
-        <AnimatedCubeHelix />
-      </section>
-
-      {/* Section 3: White 3-Column "The Next Stage Framework™" (Scroll-pinned 6 stages + cube video) */}
+      {/* 2. White 3-Column "The Next Stage Framework™" (Scroll-pinned 6 stages + cube video) */}
       <section
         id="framework"
         ref={frameworkRef}
-        className="relative bg-white h-[220vh] sm:h-[240vh] pb-12 sm:pb-16"
+        className="relative bg-white h-[1550px] sm:h-[1700px]"
       >
-        <div className="sticky top-0 py-6 sm:py-10 px-5 sm:px-8 overflow-hidden">
+        <div className="sticky top-0 min-h-[580px] max-h-[740px] h-screen flex items-center py-8 px-5 sm:px-8 overflow-hidden">
           <div className="max-w-[1320px] w-full mx-auto grid grid-cols-1 lg:grid-cols-12 items-center gap-6">
             <div className="lg:col-span-4 relative z-10">
               <h2 className="font-helve font-extralight text-[38px] sm:text-[46px] leading-[1.08] text-[#7A7A7A] mb-3">
@@ -461,13 +368,137 @@ export const Design4: React.FC = () => {
         </div>
       </section>
 
-      {/* Section 4: Dark Centered Cube + Animated Statement + Orange Pill */}
-      <section className="relative bg-[#0B0B0B] text-white py-24 sm:py-32 px-5 sm:px-8 text-center overflow-hidden">
+      {/* 3, 4 & 5. Black Block: Manifesto -> Animated Cube Helix -> 5-Row List (B) */}
+      <section id="about" className="bg-[#0B0B0B] text-white pt-20 sm:pt-28 pb-16 sm:pb-24">
+        {/* 3. Manifesto */}
+        <div className="max-w-[1160px] mx-auto px-5 sm:px-8 text-center mb-14 sm:mb-20">
+          <ScrollRevealText
+            dark
+            text="Most brands piece together a different partner for every stage of growth: a creative studio here, a media buyer there, a market-entry advisor somewhere else."
+            className="font-helve font-extralight text-[26px] sm:text-[36px] lg:text-[42px] leading-[1.35]"
+          />
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5 }}
+            className="font-helve font-extralight text-[28px] sm:text-[38px] lg:text-[44px] leading-[1.3] text-[#F06423] mt-3"
+          >
+            InnoMark exists so you don’t have to.
+          </motion.p>
+          <motion.p
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5, delay: 0.1 }}
+            className="font-helve font-extralight text-[24px] sm:text-[32px] lg:text-[38px] leading-[1.35] text-white/80 mt-2"
+          >
+            One partner, embedded across the full lifecycle of your business.
+          </motion.p>
+        </div>
+
+        {/* 4. Animated Double-Helix Isometric Cube Ribbon */}
+        <AnimatedCubeHelix />
+
+        {/* 5. Interactive 6-Row Stage List (Discover - Exit) on Black (B) */}
+        <div
+          className="max-w-[1040px] mx-auto px-5 sm:px-8 pt-14 sm:pt-20"
+          onMouseEnter={() => setIsHoveringList(true)}
+          onMouseLeave={() => setIsHoveringList(false)}
+        >
+          <div className="border-t border-dashed border-white/15 divide-y divide-dashed divide-white/15 border-b">
+            {V4_PAIN_POINTS.map((row, idx) => {
+              const isActive = activePain === idx;
+              return (
+                <motion.button
+                  key={row.id}
+                  type="button"
+                  onClick={() => setActivePain(idx)}
+                  onMouseEnter={() => setActivePain(idx)}
+                  initial={{ opacity: 0, x: -24 }}
+                  whileInView={{ opacity: 1, x: 0 }}
+                  viewport={{ once: true, amount: 0.2 }}
+                  transition={{ duration: 0.45, delay: idx * 0.07, ease: "easeOut" }}
+                  className="w-full relative text-left px-4 sm:px-8 py-6 sm:py-7 grid grid-cols-1 md:grid-cols-12 items-center gap-4 overflow-hidden group"
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="v4-active-bg"
+                      transition={{ type: "spring", stiffness: 280, damping: 28 }}
+                      className="absolute inset-0 bg-gradient-to-r from-[#F06423]/20 via-[#1A2029]/95 to-[#141820]/95 border-l-2 border-[#F06423] z-0"
+                    />
+                  )}
+
+                  {/* Left corner indicator */}
+                  {isActive ? (
+                    <motion.span
+                      layoutId="v4-active-badge"
+                      transition={{ type: "spring", stiffness: 320, damping: 26 }}
+                      className="hidden sm:flex absolute left-0 top-0 w-10 h-10 bg-[#F06423] items-center justify-center z-10 shadow-[0_0_20px_rgba(240,100,35,0.5)]"
+                    >
+                      <motion.div
+                        key={row.id}
+                        initial={{ rotate: -20, scale: 0.85 }}
+                        animate={{ rotate: 0, scale: 1 }}
+                        transition={{ type: "spring", stiffness: 300, damping: 18 }}
+                      >
+                        <ThreeCubeOutlineIcon color="#111111" />
+                      </motion.div>
+                    </motion.span>
+                  ) : (
+                    <span className="hidden sm:block absolute left-0 top-0 w-1.5 h-1.5 bg-[#F06423]/70 group-hover:bg-[#F06423] transition-colors z-10" />
+                  )}
+
+                  <motion.div
+                    animate={{ x: isActive ? 12 : 0, scale: isActive ? 1.03 : 1 }}
+                    transition={{ type: "spring", stiffness: 300, damping: 24 }}
+                    className="md:col-span-5 sm:pl-6 relative z-10 origin-left"
+                  >
+                    <span
+                      className={`font-helve font-extralight text-[26px] sm:text-[34px] transition-colors duration-300 ${
+                        isActive ? "text-white" : "text-white/55 group-hover:text-white/80"
+                      }`}
+                    >
+                      {row.label}
+                    </span>
+                  </motion.div>
+
+                  <motion.div
+                    animate={{ x: isActive ? 6 : 0 }}
+                    transition={{ type: "spring", stiffness: 280, damping: 26 }}
+                    className="md:col-span-7 relative z-10"
+                  >
+                    <p
+                      className={`font-poppins text-[14px] sm:text-[15.5px] leading-[1.55] transition-colors duration-300 ${
+                        isActive ? "text-white" : "text-white/50 group-hover:text-white/75"
+                      }`}
+                    >
+                      {row.text.split(row.highlight).map((part, pIdx, arr) => (
+                        <React.Fragment key={pIdx}>
+                          {part}
+                          {pIdx < arr.length - 1 && (
+                            <span className="text-[#F06423] font-medium">
+                              {row.highlight}
+                            </span>
+                          )}
+                        </React.Fragment>
+                      ))}
+                    </p>
+                  </motion.div>
+                </motion.button>
+              );
+            })}
+          </div>
+        </div>
+      </section>
+
+      {/* 6. White Centered Cube + Animated Statement + Orange Pill (W) */}
+      <section className="relative bg-white text-[#111111] py-24 sm:py-32 px-5 sm:px-8 text-center overflow-hidden border-b border-black/[0.06]">
         <motion.div
           aria-hidden="true"
-          animate={{ scale: [1, 1.18, 1], opacity: [0.22, 0.42, 0.22] }}
+          animate={{ scale: [1, 1.18, 1], opacity: [0.16, 0.3, 0.16] }}
           transition={{ duration: 5, repeat: Infinity, ease: "easeInOut" }}
-          className="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 w-[320px] h-[320px] rounded-full blur-3xl bg-[#F06423]/25"
+          className="pointer-events-none absolute top-14 left-1/2 -translate-x-1/2 w-[320px] h-[320px] rounded-full blur-3xl bg-[#F06423]/20"
         />
 
         <div className="max-w-[920px] mx-auto flex flex-col items-center relative z-10">
@@ -480,7 +511,6 @@ export const Design4: React.FC = () => {
           />
 
           <ScrollRevealText
-            dark
             text="We’re ready to start there. Tell us the problem — we’ll tell you how we solve it."
             className="font-helve font-extralight text-[28px] sm:text-[44px] leading-[1.28] mb-10"
           />

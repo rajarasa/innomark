@@ -2,7 +2,13 @@ import React from 'react';
 import { ArrowRight } from 'lucide-react';
 import { NAV_LINKS } from '../data/innomarkData';
 
-export const Navbar: React.FC = () => {
+interface NavbarProps {
+  logoClassName?: string;
+}
+
+export const Navbar: React.FC<NavbarProps> = ({
+  logoClassName = 'h-9 sm:h-11 w-auto object-contain',
+}) => {
   return (
     <header className="w-full pt-5 px-4 sm:px-8 relative z-30">
       <div className="max-w-[1240px] mx-auto bg-white/95 backdrop-blur-md rounded-full px-5 sm:px-8 py-3 flex items-center justify-between shadow-[0_4px_24px_rgba(0,0,0,0.04)] border border-black/[0.04]">
@@ -10,7 +16,7 @@ export const Navbar: React.FC = () => {
           <img
             src="/assets/logo2.png"
             alt="InnoMark — Redefining Innovation with Marketing"
-            className="h-9 sm:h-11 w-auto object-contain"
+            className={logoClassName}
           />
         </a>
 
